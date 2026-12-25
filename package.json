@@ -1,0 +1,12 @@
+{
+  "name": "mn-hiphop-awards",
+  "version": "1.0.0",
+  "description": "BEST OF THE YEAR (Mongolian HipHop) Live Stream Audience Voting",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
