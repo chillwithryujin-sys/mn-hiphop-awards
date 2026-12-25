@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEST OF THE YEAR — Mongolian HipHop Live Voting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Tone-on-tone Gothic Watermark Background (inspired by YRM) -->
+  <div class="yrm-watermark" aria-hidden="true">
+    <div class="wm-line">ZALUU</div>
+    <div class="wm-line">BAYAN</div>
+    <div class="wm-line">MONGOL</div>
+  </div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="gold-embers" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Top Bar with Corner Admin Login -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="live-pill" id="liveBadge">
+        <span class="live-dot"></span>
+        LIVE
+      </span>
+      <span class="stat-pill" title="Одоо холбогдсон үзэгчид">
+        👁 <strong id="viewerCount">1</strong> үзэгч
+      </span>
+      <span class="stat-pill" title="Нийт санал">
+        🔥 <strong id="totalVotes">0</strong> санал
+      </span>
+    </div>
+
+    <div class="topbar-right">
+      <button id="adminCornerBtn" class="admin-corner-btn" type="button">
+        <span id="adminCornerIcon">🔒</span>
+        <span id="adminCornerLabel">Admin Login</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="yrm-crest" aria-hidden="true">
+        <svg viewBox="0 0 64 48" width="44" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="yrmGold" x1="0" y1="0" x2="64" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f7df8b" />
+              <stop offset="45%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#8c6718" />
+            </linearGradient>
+          </defs>
+          <path d="M10 8L22 24V40M34 8L22 24M24 8H38C43 8 46 11 46 15C46 19 43 22 38 22H28M37 22L46 40M44 40V10L51 24L58 10V40" stroke="url(#yrmGold)" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M6 8H14M18 40H26M54 40H60" stroke="url(#yrmGold)" stroke-width="2.2"/>
+        </svg>
+      </div>
+      <div class="hero-kicker">◆ MONGOLIAN HIPHOP AWARDS • LIVE STREAM ◆</div>
+      <h1 class="hero-title">Best of the Year</h1>
+      <div class="hero-divider" aria-hidden="true">
+        <span></span><i>◆</i><span></span>
+      </div>
+      <p class="hero-subtitle">
+        Шууд дамжуулалтын үзэгчдийн санал хураалт — Өөрийн дэмждэг артистдаа саналаа өгч, байхгүй бол <strong>Others</strong> хэсэгт шууд нэмээрэй!
+      </p>
+      <div id="votingClosedBanner" class="closed-banner hidden">
+        ⏸ Санал хураалт түр хаагдсан байна.
+      </div>
+    </section>
+
+    <!-- Admin Panel (Visible only when logged in) -->
+    <section id="adminPanel" class="admin-panel hidden">
+      <div class="admin-panel-header">
+        <div>
+          <h2>⚡ Admin Удирдлагын Хэсэг</h2>
+          <p>Номинаци болон нэр дэвшигчдийг шууд нэмэх, хасах боломжтой.</p>
+        </div>
+        <div class="admin-actions-row">
+          <button id="resetVotesBtn" class="btn btn-secondary" type="button">
+            🔄 Санал тэглэх
+          </button>
+          <button id="toggleVotingBtn" class="btn btn-secondary" type="button">
+            Санал хураалт хаах
+          </button>
+          <button id="adminLogoutBtn" class="btn btn-danger-outline" type="button">
+            Гарах
+          </button>
+        </div>
+      </div>
+
+      <form id="addCategoryForm" class="admin-add-category">
+        <input
+          type="text"
+          id="newCatTitle"
+          placeholder="Шинэ номинацийн нэр (ж.нь: Оны шилдэг продюсер)"
+          maxlength="90"
+          required
+        />
+        <input
+          type="text"
+          id="newCatDesc"
+          placeholder="Тайлбар (заавал биш)"
+          maxlength="140"
+        />
+        <button type="submit" class="btn btn-gold">+ Номинаци нэмэх</button>
+      </form>
+    </section>
+
+    <!-- Category Filter Tabs -->
+    <nav class="category-tabs" id="categoryTabs" aria-label="Номинацийн ангилал"></nav>
+
+    <!-- Categories & Nominees Grid -->
+    <section id="categoriesContainer" class="categories-grid"></section>
+  </main>
+
+  <!-- Admin Login Modal -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="adminModalTitle">🔐 Admin Нэвтрэх</h3>
+        <button id="closeAdminModal" class="icon-close" type="button" aria-label="Хаах">✕</button>
+      </div>
+      <p class="modal-desc">Номинаци болон нэр дэвшигч удирдахын тулд админ нууц үгээ оруулна уу.</p>
+      <form id="adminLoginForm">
+        <input
+          type="password"
+          id="adminPasswordInput"
+          placeholder="Нууц үг..."
+          autocomplete="current-password"
+          required
+        />
+        <div id="adminLoginError" class="form-error hidden"></div>
+        <div class="modal-footer">
+          <button type="button" id="cancelAdminModal" class="btn btn-secondary">Болих</button>
+          <button type="submit" class="btn btn-gold">Нэвтрэх</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
